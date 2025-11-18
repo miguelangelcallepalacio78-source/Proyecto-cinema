@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine - Tráilers</title>
+   <link rel="stylesheet" href="apariencias.css">
+     <link rel="stylesheet" href="actividad.js">
+    
+</head>
+<body>
+    <header>
+        <h1>Cartelera - Cine</h1>
+        <p style="color:var(--muted);margin-top:8px;margin-bottom:0">Haz clic en una imagen para ver el tráiler (se abrirá en un reproductor modal).</p>
+    </header>
+
+    <main class="container">
+        <section class="movies" aria-label="Películas en cartelera">
+            <!-- Card 1 -->
+            <article class="card" data-video="https://www.youtube.com/embed/YoHD9XEInc0" data-title="Inception">
+                <img class="thumb" src="https://images.unsplash.com/photo-1542204165-9b94a3d0b1c9?q=80&w=1200&auto=format&fit=crop&crop=entropy" alt="Inception poster" onclick="openModal(this.parentElement.dataset.video, this.parentElement.dataset.title)">
+                <div class="card-body">
+                    <h3 class="title">Inception</h3>
+                    <div class="meta">Director: Christopher Nolan · 2010</div>
+                    <div class="actions">
+                        <button class="btn" onclick="openModal(this.closest('.card').dataset.video, this.closest('.card').dataset.title)">Ver tráiler</button>
+                        <a class="btn secondary" href="https://www.youtube.com/watch?v=YoHD9XEInc0" target="_blank" rel="noopener">Abrir en YouTube</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card" data-video="https://www.youtube.com/embed/8ugaeA-nMTc" data-title="Interstellar">
+                <img class="thumb" src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?q=80&w=1200&auto=format&fit=crop&crop=entropy" alt="Interstellar poster" onclick="openModal(this.parentElement.dataset.video, this.parentElement.dataset.title)">
+                <div class="card-body">
+                    <h3 class="title">Interstellar</h3>
+                    <div class="meta">Director: Christopher Nolan · 2014</div>
+                    <div class="actions">
+                        <button class="btn" onclick="openModal(this.closest('.card').dataset.video, this.closest('.card').dataset.title)">Ver tráiler</button>
+                        <a class="btn secondary" href="https://www.youtube.com/watch?v=8ugaeA-nMTc" target="_blank" rel="noopener">Abrir en YouTube</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="card" data-video="https://www.youtube.com/embed/EXeTwQWrcwY" data-title="The Matrix">
+                <img class="thumb" src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?q=80&w=1200&auto=format&fit=crop&crop=entropy" alt="The Matrix poster" onclick="openModal(this.parentElement.dataset.video, this.parentElement.dataset.title)">
+                <div class="card-body">
+                    <h3 class="title">The Matrix</h3>
+                    <div class="meta">Directores: Wachowski · 1999</div>
+                    <div class="actions">
+                        <button class="btn" onclick="openModal(this.closest('.card').dataset.video, this.closest('.card').dataset.title)">Ver tráiler</button>
+                        <a class="btn secondary" href="https://www.youtube.com/watch?v=EXeTwQWrcwY" target="_blank" rel="noopener">Abrir en YouTube</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 4 (ejemplo local) -->
+            <article class="card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ" data-title="Ejemplo Local">
+                <img class="thumb" src="PRUEBA.HTML" alt="Poster de ejemplo" onclick="openModal(this.parentElement.dataset.video, this.parentElement.dataset.title)">
+                <div class="card-body">
+                    <h3 class="title">Ejemplo (reemplaza imagen)</h3>
+                    <div class="meta">Sube una imagen local y reemplaza el src</div>
+                    <div class="actions">
+                        <button class="btn" onclick="openModal(this.closest('.card').dataset.video, this.closest('.card').dataset.title)">Ver tráiler</button>
+                        <a class="btn secondary" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener">Abrir en YouTube</a>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content" role="document">
+            <div class="modal-header">
+                <strong id="modal-title">Reproductor</strong>
+                <button class="close" aria-label="Cerrar" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <iframe id="player" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Video player"></iframe>
+            </div>
+        </div>
+    </div>
+
+       
+</body>
+</html>
